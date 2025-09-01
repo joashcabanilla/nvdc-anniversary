@@ -134,3 +134,11 @@ $("#registerMemberForm").submit((e) => {
         }
     });
 });
+
+$("#generateQrCode").find("#birthdate").keyup((e) => {
+    let input = e.target.value;
+    input = input.replace(/\D/g, "");
+    if (input.length >= 2) input = input.slice(0, 2) + "/" + input.slice(2);
+    if (input.length >= 5) input = input.slice(0, 5) + "/" + input.slice(5, 9);
+    e.target.value = input;
+});
